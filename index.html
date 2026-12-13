@@ -1,0 +1,1340 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 10 Board Prep Hub</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .tab-scrollbar::-webkit-scrollbar { height: 4px; }
+    .tab-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">Class 10 Board Prep Hub</h1>
+            <p class="text-xs text-slate-500">NCERT &amp; Board Exam Companion</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-700">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-indigo-600"></i>
+            <label for="board-select" class="sr-only">Board</label>
+            <select id="board-select" class="bg-transparent focus:outline-none cursor-pointer font-semibold text-slate-800">
+              <option value="CBSE">CBSE</option>
+              <option value="HBSE">HBSE</option>
+              <option value="State Board">State Board</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-lg text-xs font-medium text-amber-800">
+            <i data-lucide="calendar" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span>Boards:</span>
+            <input id="exam-date-input" type="date" class="bg-transparent focus:outline-none font-semibold text-amber-900 cursor-pointer" />
+          </div>
+
+          <div id="header-readiness-badge" class="hidden sm:flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <span id="header-readiness-text">0% Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-3 flex items-center gap-1 overflow-x-auto tab-scrollbar pb-1" aria-label="Main sections">
+        <button data-tab="dashboard" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-indigo-50 text-indigo-700">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </button>
+        <button data-tab="syllabus" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>
+          <span>Syllabus Tracker</span>
+        </button>
+        <button data-tab="flashcards" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Formulas &amp; Cards</span>
+        </button>
+        <button data-tab="quiz" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100">
+          <i data-lucide="help-circle" class="w-4 h-4"></i>
+          <span>Practice Quiz</span>
+        </button>
+        <button data-tab="planner" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100">
+          <i data-lucide="timer" class="w-4 h-4"></i>
+          <span>Planner &amp; Timer</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>Days to Boards</span>
+            <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i>
+          </div>
+          <div id="kpi-days-left" class="text-2xl sm:text-3xl font-bold text-slate-900">--</div>
+          <p id="kpi-exam-date-label" class="text-xs text-slate-500 mt-1">Target: 15 Feb 2027</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>Syllabus Progress</span>
+            <i data-lucide="award" class="w-4 h-4 text-emerald-500"></i>
+          </div>
+          <div id="kpi-chapters-done" class="text-2xl sm:text-3xl font-bold text-slate-900">0 / 57</div>
+          <p id="kpi-chapters-pct" class="text-xs text-emerald-600 font-medium mt-1">0% revised or mastered</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>Quiz Accuracy</span>
+            <i data-lucide="target" class="w-4 h-4 text-indigo-500"></i>
+          </div>
+          <div id="kpi-quiz-acc" class="text-2xl sm:text-3xl font-bold text-slate-900">--</div>
+          <p id="kpi-quiz-count" class="text-xs text-slate-500 mt-1">No quizzes taken yet</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-slate-500 text-xs font-medium mb-1">
+            <span>Focus Time Today</span>
+            <i data-lucide="flame" class="w-4 h-4 text-rose-500"></i>
+          </div>
+          <div id="kpi-study-mins" class="text-2xl sm:text-3xl font-bold text-slate-900">0 min</div>
+          <p class="text-xs text-slate-500 mt-1">Log sessions in Planner</p>
+        </div>
+      </div>
+
+      <!-- Middle Grid: Chart + Today's Tasks -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Subject Readiness Chart -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Subject-Wise Readiness</h2>
+              <p class="text-xs text-slate-500">Weighted progress across chapters (In Progress, Revised, Mastered)</p>
+            </div>
+            <button id="dash-go-syllabus" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+              <span>Update Chapters</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="subject-progress-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Today's Study Tasks + Quick Actions -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-base font-bold text-slate-900">Today's Study Goals</h2>
+              <span id="dash-task-counter" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">0/0</span>
+            </div>
+            <form id="dash-task-form" class="flex gap-2 mb-3">
+              <input id="dash-task-input" type="text" placeholder="Add a study task..." class="flex-1 min-w-0 text-sm border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <button type="submit" class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-colors">Add</button>
+            </form>
+            <ul id="dash-task-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></ul>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2">
+            <button id="dash-go-quiz" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition-colors">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>Quick 5-MCQ</span>
+            </button>
+            <button id="dash-go-cards" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition-colors">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              <span>Revise Formulas</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SYLLABUS TRACKER -->
+    <section id="tab-syllabus" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">NCERT Class 10 Syllabus Tracker</h2>
+            <p class="text-xs text-slate-500">Track chapter status, NCERT exercises, PYQs, confidence, and revision notes.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="syllabus-search" type="text" placeholder="Search chapter..." class="pl-9 pr-3 py-1.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 w-44 sm:w-56" />
+            </div>
+            <select id="syllabus-status-filter" class="text-sm border border-slate-200 rounded-lg px-2.5 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="All">All Statuses</option>
+              <option value="Not Started">Not Started</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Revised">Revised</option>
+              <option value="Mastered">Mastered</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Subject Filter Pills -->
+        <div id="subject-filter-pills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Chapter Grid -->
+      <div id="syllabus-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 3: FORMULAS & FLASHCARDS -->
+    <section id="tab-flashcards" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Formulas, Reactions &amp; Key Concepts</h2>
+          <p class="text-xs text-slate-500">Click the card to flip. Mark cards you've mastered or flag them for review.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="card-subject-filter" class="text-sm border border-slate-200 rounded-lg px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="All">All Subjects</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science</option>
+            <option value="Social Science">Social Science</option>
+          </select>
+          <button id="card-review-only-btn" class="text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+            Review Needed Only: Off
+          </button>
+        </div>
+      </div>
+
+      <div class="max-w-2xl mx-auto space-y-4">
+        <!-- Progress bar -->
+        <div class="flex items-center justify-between text-xs font-medium text-slate-600">
+          <span id="card-counter">Card 1 of 18</span>
+          <span id="card-mastered-count" class="text-emerald-600 font-semibold">0 mastered</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="card-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Flashcard Container -->
+        <div id="flashcard-wrapper" class="perspective-1000 cursor-pointer select-none">
+          <div id="flashcard-inner" class="relative w-full min-h-[260px] sm:min-h-[290px] transition-transform duration-500 preserve-3d">
+            <!-- Front -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="card-front-subject" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Mathematics</span>
+                <span id="card-status-badge" class="text-xs font-medium text-slate-400">Unreviewed</span>
+              </div>
+              <div class="text-center my-auto py-4">
+                <p id="card-front-chapter" class="text-xs uppercase tracking-wider text-slate-400 font-semibold mb-2">Chapter</p>
+                <h3 id="card-front-title" class="text-xl sm:text-2xl font-bold text-slate-900">Concept Title</h3>
+              </div>
+              <p class="text-center text-xs text-slate-400 flex items-center justify-center gap-1">
+                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
+                <span>Tap card to reveal answer</span>
+              </p>
+            </div>
+
+            <!-- Back -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-indigo-950 text-white rounded-2xl border-2 border-indigo-800 shadow-sm p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="card-back-subject" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-800 text-indigo-100">Mathematics</span>
+                <span class="text-xs text-indigo-300">Answer &amp; Tip</span>
+              </div>
+              <div class="text-center my-auto py-4 space-y-3">
+                <p id="card-back-answer" class="text-lg sm:text-xl font-bold text-white leading-relaxed"></p>
+                <p id="card-back-tip" class="text-xs sm:text-sm text-indigo-200 bg-indigo-900/70 rounded-xl px-4 py-2.5 inline-block"></p>
+              </div>
+              <p class="text-center text-xs text-indigo-300">Tap to flip back</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <div class="flex items-center gap-2">
+            <button id="card-prev-btn" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium flex items-center gap-1">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              <span>Prev</span>
+            </button>
+            <button id="card-next-btn" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium flex items-center gap-1">
+              <span>Next</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="card-review-btn" class="px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-sm font-semibold">
+              Review Again
+            </button>
+            <button id="card-gotit-btn" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-1.5">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Got It!</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PRACTICE QUIZ -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-5">
+      <!-- Quiz Setup View -->
+      <div id="quiz-setup" class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Board-Style MCQ Practice</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Test your NCERT concepts with instant step-by-step explanations.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="quiz-subject-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Subject</label>
+            <select id="quiz-subject-select" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="All">Mixed Board Mock (All Subjects)</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Science">Science</option>
+              <option value="Social Science">Social Science</option>
+              <option value="English">English Grammar</option>
+            </select>
+          </div>
+          <div>
+            <label for="quiz-length-select" class="block text-xs font-semibold text-slate-700 mb-1.5">Number of Questions</label>
+            <select id="quiz-length-select" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="5">5 Questions (Quick Sprint)</option>
+              <option value="10">10 Questions (Mini Test)</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="quiz-start-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span>Start Practice Quiz</span>
+        </button>
+      </div>
+
+      <!-- Quiz Active View -->
+      <div id="quiz-active" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex items-center justify-between text-xs font-semibold">
+          <span id="quiz-progress-label" class="text-slate-500">Question 1 of 5</span>
+          <span id="quiz-subject-pill" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">Science</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 20%"></div>
+        </div>
+
+        <h3 id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></h3>
+
+        <div id="quiz-options" class="space-y-2.5"></div>
+
+        <div id="quiz-explanation-box" class="hidden rounded-xl p-4 text-sm border"></div>
+
+        <div class="flex justify-end">
+          <button id="quiz-next-btn" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
+            Next Question
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Results View -->
+      <div id="quiz-results" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-sm text-center space-y-5">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+          <i data-lucide="trophy" class="w-7 h-7"></i>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold text-slate-900">Quiz Complete!</h3>
+          <p id="quiz-score-summary" class="text-sm text-slate-600 mt-1"></p>
+        </div>
+        <div id="quiz-review-list" class="text-left space-y-3 max-h-72 overflow-y-auto pr-1"></div>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button id="quiz-retry-btn" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold">
+            Take Another Quiz
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PLANNER & POMODORO TIMER -->
+    <section id="tab-planner" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Pomodoro Timer Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col items-center text-center space-y-5">
+          <div class="w-full flex items-center justify-between">
+            <h2 class="text-base font-bold text-slate-900">Pomodoro Focus Timer</h2>
+            <button id="timer-mute-btn" class="text-xs font-medium px-2.5 py-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 flex items-center gap-1">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              <span>Sound On</span>
+            </button>
+          </div>
+
+          <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
+            <button data-mode="focus" class="timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm">25m Focus</button>
+            <button data-mode="short" class="timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">5m Short Break</button>
+            <button data-mode="long" class="timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600">15m Long Break</button>
+          </div>
+
+          <div class="w-48 h-48 rounded-full border-8 border-indigo-100 flex flex-col items-center justify-center bg-indigo-50/30">
+            <span id="timer-display" class="text-4xl font-bold text-slate-900 tabular-nums">25:00</span>
+            <span id="timer-mode-label" class="text-xs font-medium text-indigo-600 mt-1">Focus Session</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="timer-start-btn" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition-colors">
+              Start
+            </button>
+            <button id="timer-reset-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+              Reset
+            </button>
+            <button id="timer-log-btn" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-sm font-semibold transition-colors">
+              +15m Quick Log
+            </button>
+          </div>
+          <p class="text-xs text-slate-500">Completing a 25m focus session automatically logs 25 minutes to Today's Focus Time.</p>
+        </div>
+
+        <!-- Study Checklist & Settings -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-bold text-slate-900">Study Checklist</h2>
+              <span id="planner-task-summary" class="text-xs text-slate-500">0 completed</span>
+            </div>
+
+            <form id="planner-task-form" class="flex flex-wrap sm:flex-nowrap gap-2">
+              <input id="planner-task-input" type="text" placeholder="e.g., Solve Ex 8.4 Trigonometry Q5" class="flex-1 min-w-0 text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <select id="planner-task-subject" class="text-sm border border-slate-200 rounded-xl px-2.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="Mathematics">Maths</option>
+                <option value="Science">Science</option>
+                <option value="Social Science">SST</option>
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+              </select>
+              <button type="submit" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold">Add</button>
+            </form>
+
+            <ul id="planner-task-list" class="space-y-2 max-h-64 overflow-y-auto pr-1"></ul>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs text-slate-500">Progress is saved automatically in your browser.</span>
+            <button id="open-reset-modal-btn" class="text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-lg hover:bg-rose-50 transition-colors">
+              Reset All Progress
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-lg font-bold text-slate-900">Reset all progress?</h3>
+      <p class="text-sm text-slate-600">This clears your chapter statuses, notes, flashcard mastery, quiz stats, and study timer logs.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancel-reset-btn" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200">Cancel</button>
+        <button id="confirm-reset-btn" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- GROUNDED NCERT CLASS 10 DATA ----------
+    const SUBJECTS = ['Mathematics', 'Science', 'Social Science', 'English', 'Hindi'];
+
+    const INITIAL_CHAPTERS = [
+      // Mathematics (14 NCERT Chapters)
+      { id: 'm1', subject: 'Mathematics', unit: 'Number Systems', name: '1. Real Numbers' },
+      { id: 'm2', subject: 'Mathematics', unit: 'Algebra', name: '2. Polynomials' },
+      { id: 'm3', subject: 'Mathematics', unit: 'Algebra', name: '3. Pair of Linear Equations in Two Variables' },
+      { id: 'm4', subject: 'Mathematics', unit: 'Algebra', name: '4. Quadratic Equations' },
+      { id: 'm5', subject: 'Mathematics', unit: 'Algebra', name: '5. Arithmetic Progressions' },
+      { id: 'm6', subject: 'Mathematics', unit: 'Geometry', name: '6. Triangles' },
+      { id: 'm7', subject: 'Mathematics', unit: 'Coordinate Geometry', name: '7. Coordinate Geometry' },
+      { id: 'm8', subject: 'Mathematics', unit: 'Trigonometry', name: '8. Introduction to Trigonometry' },
+      { id: 'm9', subject: 'Mathematics', unit: 'Trigonometry', name: '9. Some Applications of Trigonometry' },
+      { id: 'm10', subject: 'Mathematics', unit: 'Geometry', name: '10. Circles' },
+      { id: 'm11', subject: 'Mathematics', unit: 'Mensuration', name: '11. Areas Related to Circles' },
+      { id: 'm12', subject: 'Mathematics', unit: 'Mensuration', name: '12. Surface Areas and Volumes' },
+      { id: 'm13', subject: 'Mathematics', unit: 'Statistics & Probability', name: '13. Statistics' },
+      { id: 'm14', subject: 'Mathematics', unit: 'Statistics & Probability', name: '14. Probability' },
+
+      // Science (13 NCERT Chapters)
+      { id: 's1', subject: 'Science', unit: 'Chemical Substances', name: '1. Chemical Reactions and Equations' },
+      { id: 's2', subject: 'Science', unit: 'Chemical Substances', name: '2. Acids, Bases and Salts' },
+      { id: 's3', subject: 'Science', unit: 'Chemical Substances', name: '3. Metals and Non-metals' },
+      { id: 's4', subject: 'Science', unit: 'Chemical Substances', name: '4. Carbon and its Compounds' },
+      { id: 's5', subject: 'Science', unit: 'World of Living', name: '5. Life Processes' },
+      { id: 's6', subject: 'Science', unit: 'World of Living', name: '6. Control and Coordination' },
+      { id: 's7', subject: 'Science', unit: 'World of Living', name: '7. How do Organisms Reproduce?' },
+      { id: 's8', subject: 'Science', unit: 'World of Living', name: '8. Heredity' },
+      { id: 's9', subject: 'Science', unit: 'Natural Phenomena', name: '9. Light - Reflection and Refraction' },
+      { id: 's10', subject: 'Science', unit: 'Natural Phenomena', name: '10. The Human Eye and the Colourful World' },
+      { id: 's11', subject: 'Science', unit: 'Effects of Current', name: '11. Electricity' },
+      { id: 's12', subject: 'Science', unit: 'Effects of Current', name: '12. Magnetic Effects of Electric Current' },
+      { id: 's13', subject: 'Science', unit: 'Natural Resources', name: '13. Our Environment' },
+
+      // Social Science (21 NCERT Chapters)
+      { id: 'sst1', subject: 'Social Science', unit: 'History', name: '1. The Rise of Nationalism in Europe' },
+      { id: 'sst2', subject: 'Social Science', unit: 'History', name: '2. Nationalism in India' },
+      { id: 'sst3', subject: 'Social Science', unit: 'History', name: '3. The Making of a Global World' },
+      { id: 'sst4', subject: 'Social Science', unit: 'History', name: '4. The Age of Industrialisation' },
+      { id: 'sst5', subject: 'Social Science', unit: 'History', name: '5. Print Culture and the Modern World' },
+      { id: 'sst6', subject: 'Social Science', unit: 'Geography', name: '1. Resources and Development' },
+      { id: 'sst7', subject: 'Social Science', unit: 'Geography', name: '2. Forest and Wildlife Resources' },
+      { id: 'sst8', subject: 'Social Science', unit: 'Geography', name: '3. Water Resources' },
+      { id: 'sst9', subject: 'Social Science', unit: 'Geography', name: '4. Agriculture' },
+      { id: 'sst10', subject: 'Social Science', unit: 'Geography', name: '5. Minerals and Energy Resources' },
+      { id: 'sst11', subject: 'Social Science', unit: 'Geography', name: '6. Manufacturing Industries' },
+      { id: 'sst12', subject: 'Social Science', unit: 'Geography', name: '7. Lifelines of National Economy' },
+      { id: 'sst13', subject: 'Social Science', unit: 'Political Science', name: '1. Power Sharing' },
+      { id: 'sst14', subject: 'Social Science', unit: 'Political Science', name: '2. Federalism' },
+      { id: 'sst15', subject: 'Social Science', unit: 'Political Science', name: '3. Gender, Religion and Caste' },
+      { id: 'sst16', subject: 'Social Science', unit: 'Political Science', name: '4. Political Parties' },
+      { id: 'sst17', subject: 'Social Science', unit: 'Political Science', name: '5. Outcomes of Democracy' },
+      { id: 'sst18', subject: 'Social Science', unit: 'Economics', name: '1. Development' },
+      { id: 'sst19', subject: 'Social Science', unit: 'Economics', name: '2. Sectors of the Indian Economy' },
+      { id: 'sst20', subject: 'Social Science', unit: 'Economics', name: '3. Money and Credit' },
+      { id: 'sst21', subject: 'Social Science', unit: 'Economics', name: '4. Globalisation and the Indian Economy' },
+
+      // English (5 Core Sections)
+      { id: 'e1', subject: 'English', unit: 'Reading', name: 'Reading Comprehension (Discursive & Case-based)' },
+      { id: 'e2', subject: 'English', unit: 'Writing', name: 'Formal Letters & Analytical Paragraphs' },
+      { id: 'e3', subject: 'English', unit: 'Grammar', name: 'Tenses, Modals, Determiners & Reported Speech' },
+      { id: 'e4', subject: 'English', unit: 'Literature', name: 'First Flight (Prose & Poetry)' },
+      { id: 'e5', subject: 'English', unit: 'Literature', name: 'Footprints Without Feet (Supplementary)' },
+
+      // Hindi (4 Core Sections)
+      { id: 'h1', subject: 'Hindi', unit: 'पठन', name: 'अपठित गद्यांश व काव्यांश (Reading)' },
+      { id: 'h2', subject: 'Hindi', unit: 'व्याकरण', name: 'रचना के आधार पर वाक्य, वाच्य, पद परिचय व अलंकार' },
+      { id: 'h3', subject: 'Hindi', unit: 'साहित्य', name: 'पाठ्यपुस्तक गद्य व पद्य खंड (Literature)' },
+      { id: 'h4', subject: 'Hindi', unit: 'लेखन', name: 'पत्र, अनुच्छेद, विज्ञापन व संदेश लेखन' }
+    ];
+
+    const FLASHCARDS = [
+      { id: 'fc1', subject: 'Mathematics', chapter: 'Quadratic Equations', title: 'Quadratic Formula & Discriminant', answer: 'x = (-b ± √(b² - 4ac)) / 2a, where D = b² - 4ac', tip: 'D > 0: two distinct real roots | D = 0: two equal real roots | D < 0: no real roots.' },
+      { id: 'fc2', subject: 'Mathematics', chapter: 'Arithmetic Progressions', title: 'nth Term & Sum of n Terms of an AP', answer: 'aₙ = a + (n - 1)d  |  Sₙ = (n/2)[2a + (n - 1)d]', tip: 'When first (a) and last term (l) are known: Sₙ = (n/2)(a + l).' },
+      { id: 'fc3', subject: 'Mathematics', chapter: 'Coordinate Geometry', title: 'Distance & Section Formula', answer: 'd = √((x₂ - x₁)² + (y₂ - y₁)²)  |  P = ((m₁x₂ + m₂x₁)/(m₁+m₂), (m₁y₂ + m₂y₁)/(m₁+m₂))', tip: 'Midpoint is the special case when m₁ : m₂ = 1 : 1.' },
+      { id: 'fc4', subject: 'Mathematics', chapter: 'Introduction to Trigonometry', title: 'Three Fundamental Trig Identities', answer: 'sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ', tip: 'Remember sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2.' },
+      { id: 'fc5', subject: 'Mathematics', chapter: 'Areas Related to Circles', title: 'Area of Sector & Length of Arc', answer: 'Area = (θ/360°) × πr²  |  Arc Length = (θ/360°) × 2πr', tip: 'Area of Segment = Area of Sector - Area of corresponding Triangle.' },
+      { id: 'fc6', subject: 'Mathematics', chapter: 'Surface Areas and Volumes', title: 'Cone & Sphere Formulas', answer: 'Cone CSA = πrl, Vol = (1/3)πr²h  |  Sphere SA = 4πr², Vol = (4/3)πr³', tip: 'Slant height of cone: l = √(r² + h²).' },
+      { id: 'fc7', subject: 'Mathematics', chapter: 'Statistics', title: 'Median & Mode of Grouped Data', answer: 'Median = l + [(n/2 - cf)/f] × h  |  Mode = l + [(f₁ - f₀)/(2f₁ - f₀ - f₂)] × h', tip: 'Empirical relation: 3 Median = Mode + 2 Mean.' },
+      { id: 'fc8', subject: 'Science', chapter: 'Chemical Reactions', title: 'Thermal Decomposition of Ferrous Sulphate', answer: '2FeSO₄(s) —(Heat)→ Fe₂O₃(s) + SO₂(g) + SO₃(g)', tip: 'Green crystals turn reddish-brown with a smell of burning sulphur.' },
+      { id: 'fc9', subject: 'Science', chapter: 'Acids, Bases and Salts', title: 'Plaster of Paris Preparation', answer: 'CaSO₄·2H₂O (Gypsum) —(373 K)→ CaSO₄·½H₂O (POP) + 1½H₂O', tip: 'Store POP in moisture-proof containers to prevent setting into hard gypsum.' },
+      { id: 'fc10', subject: 'Science', chapter: 'Carbon and its Compounds', title: 'Esterification & Saponification', answer: 'CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O (sweet-smelling ester)', tip: 'Saponification is hydrolysis of ester with NaOH to make soap.' },
+      { id: 'fc11', subject: 'Science', chapter: 'Life Processes', title: 'Breakdown of Glucose Pathways', answer: 'Glucose (6C) → Pyruvate (3C) → CO₂ + H₂O + Energy (Mitochondria, Aerobic)', tip: 'In muscle cells lacking O₂, pyruvate converts to Lactic Acid (3C) causing cramps.' },
+      { id: 'fc12', subject: 'Science', chapter: 'Light - Reflection & Refraction', title: 'Mirror Formula & Lens Formula', answer: 'Mirror: 1/f = 1/v + 1/u  |  Lens: 1/f = 1/v - 1/u  |  Power P = 1/f (in m)', tip: 'Object distance u is always negative by New Cartesian Sign Convention.' },
+      { id: 'fc13', subject: 'Science', chapter: 'Electricity', title: 'Ohm’s Law, Power & Joule’s Heating', answer: 'V = IR  |  P = VI = I²R = V²/R  |  H = I²Rt', tip: '1 kWh (commercial unit) = 3.6 × 10⁶ Joules.' },
+      { id: 'fc14', subject: 'Science', chapter: 'Our Environment', title: '10% Law of Energy Transfer', answer: 'Only 10% of energy at one trophic level is transferred to the next trophic level.', tip: 'Food chains rarely exceed 3–4 trophic levels due to energy loss as heat.' },
+      { id: 'fc15', subject: 'Social Science', chapter: 'Nationalism in India', title: 'Key Dates of the Indian National Movement', answer: '1919: Rowlatt Act & Jallianwala Bagh | 1920-22: Non-Cooperation | 1930: Dandi March', tip: 'Poona Pact (Sept 1932) was signed between Mahatma Gandhi and Dr. B.R. Ambedkar.' },
+      { id: 'fc16', subject: 'Social Science', chapter: 'Power Sharing', title: 'Belgium vs Sri Lanka Model', answer: 'Belgium accommodated diversity via equal representation & community govt; Sri Lanka adopted Majoritarianism (1956 Act).', tip: 'Power sharing is desirable for both prudential and moral reasons.' },
+      { id: 'fc17', subject: 'Social Science', chapter: 'Money and Credit', title: 'Formal vs Informal Credit Sources', answer: 'Formal: Banks & Cooperatives (supervised by RBI, lower interest) | Informal: Moneylenders, traders (high interest)', tip: 'Self-Help Groups (SHGs) help rural borrowers overcome lack of collateral.' },
+      { id: 'fc18', subject: 'Social Science', chapter: 'Resources and Development', title: 'Alluvial vs Black Soil', answer: 'Alluvial: Northern Plains, ideal for wheat/rice/sugarcane | Black (Regur): Deccan Trap, ideal for cotton.', tip: 'Black soil has high moisture-retaining capacity and develops cracks in dry weather.' }
+    ];
+
+    const QUIZ_BANK = [
+      { id: 'q1', subject: 'Mathematics', q: 'What is the HCF of 96 and 404 by prime factorisation?', options: ['2', '4', '8', '12'], ans: 1, exp: '96 = 2⁵ × 3 and 404 = 2² × 101. The common prime factor with lowest power is 2² = 4.' },
+      { id: 'q2', subject: 'Mathematics', q: 'If the discriminant of a quadratic equation ax² + bx + c = 0 is zero, its roots are:', options: ['Real and unequal', 'Real and equal', 'Imaginary', 'Reciprocal'], ans: 1, exp: 'When D = b² - 4ac = 0, both roots equal -b/(2a), so they are real and equal.' },
+      { id: 'q3', subject: 'Mathematics', q: 'In an AP, if a = 7, d = 3, and n = 8, what is the nth term aₙ?', options: ['25', '28', '31', '21'], ans: 1, exp: 'aₙ = a + (n - 1)d = 7 + (8 - 1) × 3 = 7 + 21 = 28.' },
+      { id: 'q4', subject: 'Mathematics', q: 'The value of (1 + tan²45°) / (1 - tan²45°) is:', options: ['0', '1', 'Not defined', '2'], ans: 2, exp: 'Since tan 45° = 1, the denominator becomes 1 - 1 = 0, so the expression is not defined.' },
+      { id: 'q5', subject: 'Mathematics', q: 'A tangent PQ at a point P of a circle of radius 5 cm meets a line through centre O at Q such that OQ = 12 cm. Length PQ is:', options: ['13 cm', '√119 cm', '8.5 cm', '12 cm'], ans: 1, exp: 'By Pythagoras theorem on right triangle OPQ (∠P = 90°): PQ = √(OQ² - OP²) = √(144 - 25) = √119 cm.' },
+      { id: 'q6', subject: 'Mathematics', q: 'Which of the following cannot be the probability of an event?', options: ['2/3', '-1.5', '15%', '0.7'], ans: 1, exp: 'Probability of any event always lies between 0 and 1 inclusive, so it cannot be negative (-1.5).' },
+      { id: 'q7', subject: 'Science', q: 'Which gas is evolved when zinc granules react with dilute sulphuric acid?', options: ['Oxygen', 'Nitrogen', 'Hydrogen', 'Carbon dioxide'], ans: 2, exp: 'Zn + H₂SO₄ → ZnSO₄ + H₂↑. Hydrogen gas burns with a pop sound.' },
+      { id: 'q8', subject: 'Science', q: 'What is the pH value of a neutral aqueous solution at 25°C?', options: ['0', '5', '7', '14'], ans: 2, exp: 'pH 7 is neutral; below 7 is acidic and above 7 is basic.' },
+      { id: 'q9', subject: 'Science', q: 'Which part of the human brain is responsible for maintaining posture and balance?', options: ['Cerebrum', 'Cerebellum', 'Medulla', 'Pons'], ans: 1, exp: 'The cerebellum (hindbrain) coordinates voluntary actions, posture, and balance.' },
+      { id: 'q10', subject: 'Science', q: 'An object is placed at 2F₁ of a convex lens. Where is the image formed?', options: ['At F₂', 'At 2F₂', 'Beyond 2F₂', 'At infinity'], ans: 1, exp: 'When an object is at 2F₁ of a convex lens, a real, inverted, same-sized image forms at 2F₂.' },
+      { id: 'q11', subject: 'Science', q: 'Two resistors of 4 Ω and 12 Ω are connected in parallel. Their equivalent resistance is:', options: ['16 Ω', '8 Ω', '3 Ω', '4 Ω'], ans: 2, exp: '1/R = 1/4 + 1/12 = 4/12 = 1/3, therefore R = 3 Ω.' },
+      { id: 'q12', subject: 'Science', q: 'Which rule gives the direction of force on a current-carrying conductor in a magnetic field?', options: ['Right-hand thumb rule', 'Fleming’s left-hand rule', 'Ohm’s law', 'Snell’s law'], ans: 1, exp: 'Fleming’s left-hand rule relates magnetic field (forefinger), current (middle finger), and force/motion (thumb).' },
+      { id: 'q13', subject: 'Social Science', q: 'Who hosted the Congress of Vienna in 1815?', options: ['Giuseppe Mazzini', 'Duke Metternich', 'Otto von Bismarck', 'Napoleon Bonaparte'], ans: 1, exp: 'Austrian Chancellor Duke Metternich hosted the Congress of Vienna in 1815 to restore conservative order.' },
+      { id: 'q14', subject: 'Social Science', q: 'In which session of the Indian National Congress was the demand for "Purna Swaraj" formalised?', options: ['Calcutta, 1920', 'Nagpur, 1920', 'Lahore, 1929', 'Madras, 1927'], ans: 2, exp: 'At the Lahore Session in December 1929 under Jawaharlal Nehru, Purna Swaraj was declared.' },
+      { id: 'q15', subject: 'Social Science', q: 'Which soil is known as "Regur Soil" and is best suited for cotton cultivation?', options: ['Alluvial soil', 'Black soil', 'Laterite soil', 'Arid soil'], ans: 1, exp: 'Black soil (Regur) is rich in calcium carbonate, magnesium, and potash, ideal for cotton.' },
+      { id: 'q16', subject: 'Social Science', q: 'In India, subjects like Defence, Foreign Affairs, and Banking belong to which list?', options: ['State List', 'Concurrent List', 'Union List', 'Residuary List'], ans: 2, exp: 'National importance subjects are in the Union List, on which only the Union Government can legislate.' },
+      { id: 'q17', subject: 'Social Science', q: 'Which organisation publishes the Human Development Report comparing countries on health, education, and income?', options: ['World Bank', 'UNDP', 'IMF', 'WTO'], ans: 1, exp: 'The United Nations Development Programme (UNDP) publishes the Human Development Report.' },
+      { id: 'q18', subject: 'English', q: 'Choose the correct verb form: "Neither the teacher nor the students ____ present yesterday."', options: ['was', 'were', 'is', 'has been'], ans: 1, exp: 'With "neither...nor", the verb agrees with the nearer subject ("students", plural), so "were" is correct.' },
+      { id: 'q19', subject: 'English', q: 'Convert to reported speech: He said to me, "Are you ready?"', options: ['He asked me if I am ready.', 'He asked me if I was ready.', 'He told me that I was ready.', 'He asked me was I ready.'], ans: 1, exp: 'Yes/no questions use "if/whether" and shift present tense ("are") to past tense ("was").' },
+      { id: 'q20', subject: 'English', q: 'Fill in the blank with the right modal: "You ____ wear a helmet while riding a two-wheeler; it is the law."', options: ['might', 'could', 'must', 'would'], ans: 2, exp: '"Must" expresses strong legal obligation or necessity.' }
+    ];
+
+    const STORAGE_KEY = 'class10_board_prep_v1';
+
+    function getDefaultState() {
+      const chapters = {};
+      INITIAL_CHAPTERS.forEach(c => {
+        chapters[c.id] = { status: 'Not Started', confidence: 0, ncert: false, pyq: false, notes: '' };
+      });
+      return {
+        board: 'CBSE',
+        examDate: '2027-02-15',
+        chapters,
+        cardStatus: {}, // id -> 'mastered' | 'review'
+        quizStats: { attempted: 0, correct: 0 },
+        studyMinutesToday: 0,
+        tasks: [
+          { id: 't1', text: 'Revise Quadratic Equations formulas & Ex 4.3', subject: 'Mathematics', done: false },
+          { id: 't2', text: 'Practice Chemical Reactions balancing equations', subject: 'Science', done: false },
+          { id: 't3', text: 'Read Nationalism in India timeline', subject: 'Social Science', done: false }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          chapters: { ...def.chapters, ...(parsed.chapters || {}) },
+          quizStats: { ...def.quizStats, ...(parsed.quizStats || {}) },
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : def.tasks
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors in restricted environments
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'dashboard';
+    let syllabusSubjectFilter = 'All';
+    let cardIndex = 0;
+    let cardFlipped = false;
+    let cardReviewOnly = false;
+    let subjectChart = null;
+
+    // Quiz runtime state
+    let quizSession = { questions: [], current: 0, answers: [], answeredCurrent: false };
+
+    // Timer runtime state
+    const TIMER_DURATIONS = { focus: 25 * 60, short: 5 * 60, long: 15 * 60 };
+    let timerMode = 'focus';
+    let timerSecondsLeft = TIMER_DURATIONS.focus;
+    let timerRunning = false;
+    let timerInterval = null;
+    let timerMuted = false;
+
+    // ---------- HELPERS ----------
+    function getFilteredCards() {
+      const subj = document.getElementById('card-subject-filter').value;
+      return FLASHCARDS.filter(c => {
+        const matchSubj = subj === 'All' || c.subject === subj;
+        const matchReview = !cardReviewOnly || state.cardStatus[c.id] !== 'mastered';
+        return matchSubj && matchReview;
+      });
+    }
+
+    function computeSubjectProgress(subject) {
+      const list = INITIAL_CHAPTERS.filter(c => c.subject === subject);
+      if (!list.length) return 0;
+      const weights = { 'Not Started': 0, 'In Progress': 0.35, 'Revised': 0.75, 'Mastered': 1 };
+      const sum = list.reduce((acc, c) => acc + (weights[state.chapters[c.id]?.status] || 0), 0);
+      return Math.round((sum / list.length) * 100);
+    }
+
+    function computeOverallStats() {
+      const total = INITIAL_CHAPTERS.length;
+      let done = 0;
+      let weightedSum = 0;
+      const weights = { 'Not Started': 0, 'In Progress': 0.35, 'Revised': 0.75, 'Mastered': 1 };
+      INITIAL_CHAPTERS.forEach(c => {
+        const st = state.chapters[c.id]?.status || 'Not Started';
+        if (st === 'Revised' || st === 'Mastered') done++;
+        weightedSum += weights[st] || 0;
+      });
+      const pct = total ? Math.round((weightedSum / total) * 100) : 0;
+      return { total, done, pct };
+    }
+
+    function playChime() {
+      if (timerMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.5);
+      } catch (e) {}
+    }
+
+    // ---------- RENDERING ----------
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = isActive
+          ? 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-indigo-50 text-indigo-700'
+          : 'nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100';
+      });
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'syllabus') renderSyllabus();
+      if (tabName === 'flashcards') renderFlashcard();
+      if (tabName === 'planner') renderPlannerTasks();
+    }
+
+    function renderHeader() {
+      document.getElementById('board-select').value = state.board;
+      document.getElementById('exam-date-input').value = state.examDate;
+      const { pct } = computeOverallStats();
+      document.getElementById('header-readiness-text').textContent = `${pct}% Ready`;
+    }
+
+    function renderDashboard() {
+      renderHeader();
+      // Days left
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(state.examDate + 'T00:00:00');
+      const diffDays = Math.max(0, Math.ceil((target - today) / (1000 * 60 * 60 * 24)));
+      document.getElementById('kpi-days-left').textContent = isNaN(diffDays) ? '--' : diffDays;
+      document.getElementById('kpi-exam-date-label').textContent = `Target (${state.board}): ${state.examDate}`;
+
+      const { total, done, pct } = computeOverallStats();
+      document.getElementById('kpi-chapters-done').textContent = `${done} / ${total}`;
+      document.getElementById('kpi-chapters-pct').textContent = `${pct}% overall readiness`;
+
+      if (state.quizStats.attempted > 0) {
+        const acc = Math.round((state.quizStats.correct / state.quizStats.attempted) * 100);
+        document.getElementById('kpi-quiz-acc').textContent = `${acc}%`;
+        document.getElementById('kpi-quiz-count').textContent = `${state.quizStats.correct}/${state.quizStats.attempted} correct`;
+      } else {
+        document.getElementById('kpi-quiz-acc').textContent = '--';
+        document.getElementById('kpi-quiz-count').textContent = 'No quizzes taken yet';
+      }
+
+      document.getElementById('kpi-study-mins').textContent = `${state.studyMinutesToday} min`;
+
+      // Chart
+      const dataValues = SUBJECTS.map(s => computeSubjectProgress(s));
+      const ctx = document.getElementById('subject-progress-chart').getContext('2d');
+      if (subjectChart) {
+        subjectChart.data.datasets[0].data = dataValues;
+        subjectChart.update();
+      } else {
+        subjectChart = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels: SUBJECTS,
+            datasets: [{
+              label: 'Readiness (%)',
+              data: dataValues,
+              backgroundColor: ['#4f46e5', '#10b981', '#f59e0b', '#0ea5e9', '#ec4899'],
+              borderRadius: 8,
+              barThickness: 28
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } },
+              x: { grid: { display: false } }
+            },
+            plugins: { legend: { display: false } }
+          }
+        });
+      }
+
+      // Dashboard task list
+      const doneCount = state.tasks.filter(t => t.done).length;
+      document.getElementById('dash-task-counter').textContent = `${doneCount}/${state.tasks.length}`;
+      const listEl = document.getElementById('dash-task-list');
+      if (!state.tasks.length) {
+        listEl.innerHTML = '<li class="text-xs text-slate-400 py-3 text-center">No tasks yet. Add one above!</li>';
+      } else {
+        listEl.innerHTML = state.tasks.map(t => `
+          <li class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-100 bg-slate-50/70">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" data-task-toggle="${t.id}" ${t.done ? 'checked' : ''} class="w-4 h-4 accent-indigo-600 rounded" />
+              <span class="text-xs sm:text-sm truncate ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(t.text)}</span>
+            </label>
+            <button data-task-del="${t.id}" class="text-slate-400 hover:text-rose-500 p-1" title="Delete">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </li>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function renderSyllabus() {
+      // Pills
+      const pillsEl = document.getElementById('subject-filter-pills');
+      const allSubjects = ['All', ...SUBJECTS];
+      pillsEl.innerHTML = allSubjects.map(s => {
+        const active = syllabusSubjectFilter === s;
+        return `<button data-subj-pill="${s}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">${s}</button>`;
+      }).join('');
+
+      const query = document.getElementById('syllabus-search').value.trim().toLowerCase();
+      const statusFilter = document.getElementById('syllabus-status-filter').value;
+
+      const filtered = INITIAL_CHAPTERS.filter(c => {
+        const chState = state.chapters[c.id];
+        const matchSubj = syllabusSubjectFilter === 'All' || c.subject === syllabusSubjectFilter;
+        const matchStatus = statusFilter === 'All' || chState.status === statusFilter;
+        const matchQuery = !query || c.name.toLowerCase().includes(query) || c.unit.toLowerCase().includes(query);
+        return matchSubj && matchStatus && matchQuery;
+      });
+
+      const listEl = document.getElementById('syllabus-list');
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">No chapters match your current filter.</div>';
+        return;
+      }
+
+      const statusStyles = {
+        'Not Started': 'bg-slate-100 text-slate-700 border-slate-200',
+        'In Progress': 'bg-amber-50 text-amber-800 border-amber-200',
+        'Revised': 'bg-sky-50 text-sky-800 border-sky-200',
+        'Mastered': 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      };
+
+      listEl.innerHTML = filtered.map(c => {
+        const ch = state.chapters[c.id];
+        const stars = [1, 2, 3, 4, 5].map(n => `
+          <button data-star-ch="${c.id}" data-star-val="${n}" class="p-0.5 ${n <= ch.confidence ? 'text-amber-400' : 'text-slate-300'} hover:scale-110 transition-transform" title="Confidence ${n}/5">★</button>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">${c.subject} • ${c.unit}</span>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">${escapeHtml(c.name)}</h3>
+              </div>
+              <select data-status-ch="${c.id}" class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border cursor-pointer focus:outline-none ${statusStyles[ch.status]}">
+                <option value="Not Started" ${ch.status === 'Not Started' ? 'selected' : ''}>Not Started</option>
+                <option value="In Progress" ${ch.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Revised" ${ch.status === 'Revised' ? 'selected' : ''}>Revised</option>
+                <option value="Mastered" ${ch.status === 'Mastered' ? 'selected' : ''}>Mastered</option>
+              </select>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-xs">
+              <div class="flex items-center gap-3">
+                <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+                  <input type="checkbox" data-check-ncert="${c.id}" ${ch.ncert ? 'checked' : ''} class="w-3.5 h-3.5 accent-indigo-600 rounded" />
+                  <span>NCERT Ex</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+                  <input type="checkbox" data-check-pyq="${c.id}" ${ch.pyq ? 'checked' : ''} class="w-3.5 h-3.5 accent-indigo-600 rounded" />
+                  <span>PYQs</span>
+                </label>
+              </div>
+              <div class="flex items-center gap-0.5 text-sm" aria-label="Confidence rating">${stars}</div>
+            </div>
+
+            <input type="text" data-note-ch="${c.id}" value="${escapeHtml(ch.notes)}" placeholder="Quick revision note (e.g., tough Qs, page no)..." class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFlashcard() {
+      const cards = getFilteredCards();
+      const masteredCount = FLASHCARDS.filter(c => state.cardStatus[c.id] === 'mastered').length;
+      document.getElementById('card-mastered-count').textContent = `${masteredCount} of ${FLASHCARDS.length} mastered`;
+      document.getElementById('card-progress-bar').style.width = `${Math.round((masteredCount / FLASHCARDS.length) * 100)}%`;
+
+      if (!cards.length) {
+        document.getElementById('card-counter').textContent = '0 cards';
+        document.getElementById('card-front-subject').textContent = 'All Done';
+        document.getElementById('card-front-chapter').textContent = 'Great job!';
+        document.getElementById('card-front-title').textContent = 'All filtered cards are mastered! Turn off "Review Needed Only" to revisit them.';
+        document.getElementById('card-back-answer').textContent = 'Keep practicing MCQs!';
+        document.getElementById('card-back-tip').textContent = '';
+        return;
+      }
+
+      if (cardIndex >= cards.length) cardIndex = 0;
+      if (cardIndex < 0) cardIndex = cards.length - 1;
+      const card = cards[cardIndex];
+
+      document.getElementById('card-counter').textContent = `Card ${cardIndex + 1} of ${cards.length}`;
+      document.getElementById('card-front-subject').textContent = card.subject;
+      document.getElementById('card-back-subject').textContent = card.subject;
+      document.getElementById('card-front-chapter').textContent = card.chapter;
+      document.getElementById('card-front-title').textContent = card.title;
+      document.getElementById('card-back-answer').textContent = card.answer;
+      document.getElementById('card-back-tip').textContent = 'Exam Tip: ' + card.tip;
+
+      const st = state.cardStatus[card.id];
+      const badge = document.getElementById('card-status-badge');
+      if (st === 'mastered') {
+        badge.textContent = 'Mastered';
+        badge.className = 'text-xs font-semibold text-emerald-600';
+      } else if (st === 'review') {
+        badge.textContent = 'Needs Review';
+        badge.className = 'text-xs font-semibold text-amber-600';
+      } else {
+        badge.textContent = 'Unreviewed';
+        badge.className = 'text-xs font-medium text-slate-400';
+      }
+
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.toggle('rotate-y-180', cardFlipped);
+    }
+
+    // ---------- QUIZ LOGIC ----------
+    function startQuiz() {
+      const subj = document.getElementById('quiz-subject-select').value;
+      const len = parseInt(document.getElementById('quiz-length-select').value, 10);
+      let pool = QUIZ_BANK.filter(q => subj === 'All' || q.subject === subj);
+      pool = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(len, pool.length));
+
+      quizSession = { questions: pool, current: 0, answers: [], answeredCurrent: false };
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-results').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const { questions, current } = quizSession;
+      const q = questions[current];
+      quizSession.answeredCurrent = false;
+
+      document.getElementById('quiz-progress-label').textContent = `Question ${current + 1} of ${questions.length}`;
+      document.getElementById('quiz-subject-pill').textContent = q.subject;
+      document.getElementById('quiz-progress-bar').style.width = `${((current + 1) / questions.length) * 100}%`;
+      document.getElementById('quiz-question-text').textContent = q.q;
+
+      const expBox = document.getElementById('quiz-explanation-box');
+      expBox.classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optsEl = document.getElementById('quiz-options');
+      optsEl.innerHTML = q.options.map((opt, idx) => `
+        <button data-quiz-opt="${idx}" class="w-full text-left px-4 py-3 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-sm font-medium text-slate-800 transition-colors flex items-center gap-3">
+          <span class="w-6 h-6 rounded-full bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `).join('');
+    }
+
+    function handleQuizAnswer(selectedIdx) {
+      if (quizSession.answeredCurrent) return;
+      quizSession.answeredCurrent = true;
+
+      const q = quizSession.questions[quizSession.current];
+      const isCorrect = selectedIdx === q.ans;
+      quizSession.answers.push({ q, selectedIdx, isCorrect });
+
+      state.quizStats.attempted++;
+      if (isCorrect) state.quizStats.correct++;
+      saveState();
+
+      document.querySelectorAll('[data-quiz-opt]').forEach(btn => {
+        const idx = parseInt(btn.dataset.quizOpt, 10);
+        btn.disabled = true;
+        if (idx === q.ans) {
+          btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-semibold text-emerald-900 flex items-center gap-3';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full text-left px-4 py-3 rounded-xl border-2 border-rose-400 bg-rose-50 text-sm font-semibold text-rose-900 flex items-center gap-3';
+        } else {
+          btn.className = 'w-full text-left px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-sm text-slate-400 flex items-center gap-3';
+        }
+      });
+
+      const expBox = document.getElementById('quiz-explanation-box');
+      expBox.classList.remove('hidden');
+      expBox.className = isCorrect
+        ? 'rounded-xl p-4 text-sm border border-emerald-200 bg-emerald-50 text-emerald-900'
+        : 'rounded-xl p-4 text-sm border border-amber-200 bg-amber-50 text-amber-900';
+      expBox.innerHTML = `<strong>${isCorrect ? 'Correct!' : 'Not quite.'}</strong> ${escapeHtml(q.exp)}`;
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = quizSession.current + 1 < quizSession.questions.length ? 'Next Question' : 'View Results';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-results').classList.remove('hidden');
+
+      const total = quizSession.answers.length;
+      const correct = quizSession.answers.filter(a => a.isCorrect).length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      document.getElementById('quiz-score-summary').textContent = `You scored ${correct} out of ${total} (${pct}%).`;
+      if (pct >= 80 && typeof confetti === 'function') {
+        confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
+      }
+
+      document.getElementById('quiz-review-list').innerHTML = quizSession.answers.map((a, i) => `
+        <div class="p-3 rounded-xl border ${a.isCorrect ? 'border-emerald-200 bg-emerald-50/50' : 'border-rose-200 bg-rose-50/50'} text-xs space-y-1">
+          <div class="font-semibold text-slate-900">Q${i + 1}. ${escapeHtml(a.q.q)}</div>
+          <div class="${a.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">Your answer: ${escapeHtml(a.q.options[a.selectedIdx])} ${a.isCorrect ? '✓' : '✗ (Correct: ' + escapeHtml(a.q.options[a.q.ans]) + ')'}</div>
+        </div>
+      `).join('');
+    }
+
+    // ---------- TIMER & PLANNER ----------
+    function renderTimer() {
+      const mins = String(Math.floor(timerSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(timerSecondsLeft % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+      document.getElementById('timer-start-btn').textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function setTimerMode(mode) {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      timerRunning = false;
+      timerMode = mode;
+      timerSecondsLeft = TIMER_DURATIONS[mode];
+      const labels = { focus: 'Focus Session', short: 'Short Break', long: 'Long Break' };
+      document.getElementById('timer-mode-label').textContent = labels[mode];
+      document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.className = active
+          ? 'timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-indigo-700 shadow-sm'
+          : 'timer-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600';
+      });
+      renderTimer();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+        renderTimer();
+        return;
+      }
+      timerRunning = true;
+      renderTimer();
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerSecondsLeft > 0) {
+          timerSecondsLeft--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerRunning = false;
+          playChime();
+          if (timerMode === 'focus') {
+            state.studyMinutesToday += 25;
+            saveState();
+            if (activeTab === 'dashboard') renderDashboard();
+          }
+          timerSecondsLeft = TIMER_DURATIONS[timerMode];
+          renderTimer();
+        }
+      }, 1000);
+    }
+
+    function renderPlannerTasks() {
+      const doneCount = state.tasks.filter(t => t.done).length;
+      document.getElementById('planner-task-summary').textContent = `${doneCount} of ${state.tasks.length} completed`;
+      const listEl = document.getElementById('planner-task-list');
+      if (!state.tasks.length) {
+        listEl.innerHTML = '<li class="text-xs text-slate-400 py-4 text-center">No tasks in your checklist yet.</li>';
+      } else {
+        listEl.innerHTML = state.tasks.map(t => `
+          <li class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-100 bg-slate-50">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1 min-w-0">
+              <input type="checkbox" data-task-toggle="${t.id}" ${t.done ? 'checked' : ''} class="w-4 h-4 accent-indigo-600 rounded" />
+              <span class="text-sm truncate ${t.done ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(t.text)}</span>
+            </label>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${escapeHtml(t.subject || 'General')}</span>
+              <button data-task-del="${t.id}" class="text-slate-400 hover:text-rose-500 p-1" title="Delete">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </li>
+        `).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    document.addEventListener('DOMContentLoaded', () => {
+      // Navigation tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Header inputs
+      document.getElementById('board-select').addEventListener('change', e => {
+        state.board = e.target.value;
+        saveState();
+        if (activeTab === 'dashboard') renderDashboard();
+      });
+      document.getElementById('exam-date-input').addEventListener('change', e => {
+        if (e.target.value) {
+          state.examDate = e.target.value;
+          saveState();
+          if (activeTab === 'dashboard') renderDashboard();
+        }
+      });
+
+      // Dashboard quick buttons
+      document.getElementById('dash-go-syllabus').addEventListener('click', () => switchTab('syllabus'));
+      document.getElementById('dash-go-quiz').addEventListener('click', () => switchTab('quiz'));
+      document.getElementById('dash-go-cards').addEventListener('click', () => switchTab('flashcards'));
+
+      // Task forms (Dashboard & Planner)
+      document.getElementById('dash-task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('dash-task-input');
+        const text = input.value.trim();
+        if (!text) return;
+        state.tasks.unshift({ id: 't' + Date.now(), text, subject: 'General', done: false });
+        input.value = '';
+        saveState();
+        renderDashboard();
+      });
+
+      document.getElementById('planner-task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('planner-task-input');
+        const subj = document.getElementById('planner-task-subject').value;
+        const text = input.value.trim();
+        if (!text) return;
+        state.tasks.unshift({ id: 't' + Date.now(), text, subject: subj, done: false });
+        input.value = '';
+        saveState();
+        renderPlannerTasks();
+      });
+
+      // Delegated task toggle/delete
+      document.body.addEventListener('change', e => {
+        const toggleId = e.target.dataset.taskToggle;
+        if (toggleId) {
+          const t = state.tasks.find(x => x.id === toggleId);
+          if (t) {
+            t.done = e.target.checked;
+            saveState();
+            if (activeTab === 'dashboard') renderDashboard();
+            if (activeTab === 'planner') renderPlannerTasks();
+          }
+        }
+        // Syllabus status / checkboxes
+        const statusCh = e.target.dataset.statusCh;
+        if (statusCh && state.chapters[statusCh]) {
+          state.chapters[statusCh].status = e.target.value;
+          saveState();
+          renderHeader();
+          renderSyllabus();
+        }
+        const ncertCh = e.target.dataset.checkNcert;
+        if (ncertCh && state.chapters[ncertCh]) {
+          state.chapters[ncertCh].ncert = e.target.checked;
+          saveState();
+        }
+        const pyqCh = e.target.dataset.checkPyq;
+        if (pyqCh && state.chapters[pyqCh]) {
+          state.chapters[pyqCh].pyq = e.target.checked;
+          saveState();
+        }
+      });
+
+      document.body.addEventListener('input', e => {
+        const noteCh = e.target.dataset.noteCh;
+        if (noteCh && state.chapters[noteCh]) {
+          state.chapters[noteCh].notes = e.target.value;
+          saveState();
+        }
+      });
+
+      document.body.addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-task-del]');
+        if (delBtn) {
+          const id = delBtn.dataset.taskDel;
+          state.tasks = state.tasks.filter(x => x.id !== id);
+          saveState();
+          if (activeTab === 'dashboard') renderDashboard();
+          if (activeTab === 'planner') renderPlannerTasks();
+        }
+        const pill = e.target.closest('[data-subj-pill]');
+        if (pill) {
+          syllabusSubjectFilter = pill.dataset.subjPill;
+          renderSyllabus();
+        }
+        const starBtn = e.target.closest('[data-star-ch]');
+        if (starBtn) {
+          const chId = starBtn.dataset.starCh;
+          const val = parseInt(starBtn.dataset.starVal, 10);
+          if (state.chapters[chId]) {
+            state.chapters[chId].confidence = val;
+            saveState();
+            renderSyllabus();
+          }
+        }
+        const quizOpt = e.target.closest('[data-quiz-opt]');
+        if (quizOpt) {
+          handleQuizAnswer(parseInt(quizOpt.dataset.quizOpt, 10));
+        }
+      });
+
+      // Syllabus search & status filter
+      document.getElementById('syllabus-search').addEventListener('input', renderSyllabus);
+      document.getElementById('syllabus-status-filter').addEventListener('change', renderSyllabus);
+
+      // Flashcards
+      document.getElementById('flashcard-wrapper').addEventListener('click', () => {
+        cardFlipped = !cardFlipped;
+        renderFlashcard();
+      });
+      document.getElementById('card-prev-btn').addEventListener('click', () => {
+        cardIndex--;
+        cardFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById('card-next-btn').addEventListener('click', () => {
+        cardIndex++;
+        cardFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById('card-gotit-btn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (cards[cardIndex]) {
+          state.cardStatus[cards[cardIndex].id] = 'mastered';
+          saveState();
+          cardIndex++;
+          cardFlipped = false;
+          renderFlashcard();
+        }
+      });
+      document.getElementById('card-review-btn').addEventListener('click', () => {
+        const cards = getFilteredCards();
+        if (cards[cardIndex]) {
+          state.cardStatus[cards[cardIndex].id] = 'review';
+          saveState();
+          cardIndex++;
+          cardFlipped = false;
+          renderFlashcard();
+        }
+      });
+      document.getElementById('card-subject-filter').addEventListener('change', () => {
+        cardIndex = 0;
+        cardFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById('card-review-only-btn').addEventListener('click', e => {
+        cardReviewOnly = !cardReviewOnly;
+        e.target.textContent = `Review Needed Only: ${cardReviewOnly ? 'On' : 'Off'}`;
+        e.target.className = cardReviewOnly
+          ? 'text-xs font-semibold px-3 py-2 rounded-lg border border-indigo-300 bg-indigo-50 text-indigo-700 transition-colors'
+          : 'text-xs font-semibold px-3 py-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors';
+        cardIndex = 0;
+        cardFlipped = false;
+        renderFlashcard();
+      });
+
+      // Quiz buttons
+      document.getElementById('quiz-start-btn').addEventListener('click', startQuiz);
+      document.getElementById('quiz-next-btn').addEventListener('click', () => {
+        if (quizSession.current + 1 < quizSession.questions.length) {
+          quizSession.current++;
+          renderQuizQuestion();
+        } else {
+          showQuizResults();
+        }
+      });
+      document.getElementById('quiz-retry-btn').addEventListener('click', () => {
+        document.getElementById('quiz-results').classList.add('hidden');
+        document.getElementById('quiz-setup').classList.remove('hidden');
+      });
+
+      // Timer controls
+      document.querySelectorAll('.timer-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTimerMode(btn.dataset.mode));
+      });
+      document.getElementById('timer-start-btn').addEventListener('click', toggleTimer);
+      document.getElementById('timer-reset-btn').addEventListener('click', () => setTimerMode(timerMode));
+      document.getElementById('timer-log-btn').addEventListener('click', () => {
+        state.studyMinutesToday += 15;
+        saveState();
+        if (activeTab === 'dashboard') renderDashboard();
+        const btn = document.getElementById('timer-log-btn');
+        btn.textContent = 'Logged +15m!';
+        setTimeout(() => { btn.textContent = '+15m Quick Log'; }, 1200);
+      });
+      document.getElementById('timer-mute-btn').addEventListener('click', () => {
+        timerMuted = !timerMuted;
+        const btn = document.getElementById('timer-mute-btn');
+        btn.innerHTML = timerMuted
+          ? '<i data-lucide="volume-x" class="w-3.5 h-3.5"></i><span>Muted</span>'
+          : '<i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>Sound On</span>';
+        lucide.createIcons();
+      });
+
+      // Reset modal
+      document.getElementById('open-reset-modal-btn').addEventListener('click', () => {
+        document.getElementById('reset-modal').classList.remove('hidden');
+      });
+      document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+        document.getElementById('reset-modal').classList.add('hidden');
+      });
+      document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+        state = getDefaultState();
+        saveState();
+        document.getElementById('reset-modal').classList.add('hidden');
+        switchTab('dashboard');
+      });
+
+      // Initial render
+      renderDashboard();
+      renderTimer();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
